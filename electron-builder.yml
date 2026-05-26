@@ -1,0 +1,68 @@
+appId: com.yourname.whatsapp-linux
+productName: WhatsApp Linux
+copyright: Copyright © 2024 Your Name
+
+# ─── Directories ──────────────────────────────────────────────────────────────
+directories:
+  buildResources: resources
+  output: dist
+
+# ─── Files to include in the bundle ──────────────────────────────────────────
+files:
+  - out/**/*
+  - resources/icon.png
+  - resources/tray.png
+  - "!**/*.map"
+
+# ─── Linux targets ────────────────────────────────────────────────────────────
+linux:
+  target:
+    - target: AppImage
+      arch: [x64, arm64]
+    - target: deb
+      arch: [x64, arm64]
+    - target: rpm
+      arch: [x64, arm64]
+  icon: resources/icon.png
+  category: Network
+  synopsis: WhatsApp Web desktop client for Linux
+  description: >
+    A secure, minimal, and native-feeling wrapper for WhatsApp Web.
+    Built with Electron and React, optimized for Arch Linux and other
+    major Linux distributions.
+  maintainer: Your Name <your@email.com>
+  # Desktop entry metadata
+  desktop:
+    StartupWMClass: WhatsApp Linux
+
+# ─── AppImage specific ────────────────────────────────────────────────────────
+appImage:
+  artifactName: "${productName}-${version}-${arch}.AppImage"
+
+# ─── Debian package ───────────────────────────────────────────────────────────
+deb:
+  artifactName: "${productName}-${version}-${arch}.deb"
+  depends:
+    - libgtk-3-0
+    - libnotify4
+    - libnss3
+    - libxss1
+    - libxtst6
+    - xdg-utils
+    - libatspi2.0-0
+    - libdrm2
+    - libgbm1
+
+# ─── RPM package ──────────────────────────────────────────────────────────────
+rpm:
+  artifactName: "${productName}-${version}-${arch}.rpm"
+
+# ─── NSIS/Auto-update (disabled for now) ─────────────────────────────────────
+nsis:
+  oneClick: false
+
+# ─── Publish (optional – configure for auto-updates) ─────────────────────────
+# publish:
+#   provider: github
+#   owner: your-github-username
+#   repo: whatsapp-linux
