@@ -1,8 +1,8 @@
 {
   "name": "whatsapp-linux",
   "version": "1.0.0",
+  "main": "out/main/index.js",
   "description": "WhatsApp Web desktop client for Linux – secure, minimal, native",
-  "main": "./out/main/index.js",
   "author": "Your Name <your@email.com>",
   "license": "MIT",
   "private": true,
@@ -31,7 +31,7 @@
     "@typescript-eslint/parser": "^6.19.1",
     "@vitejs/plugin-react": "^4.2.1",
     "electron": "^29.1.0",
-    "electron-builder": "^24.9.1",
+    "electron-builder": "^24.13.3",
     "electron-vite": "^2.0.0",
     "eslint": "^8.56.0",
     "eslint-plugin-react": "^7.33.2",
@@ -42,5 +42,24 @@
     "tsx": "^4.22.3",
     "typescript": "^5.3.3",
     "vite": "^5.0.12"
+  },
+  
+"build": {
+  "appId": "com.ulises.whatsapplinux",
+  "productName": "WhatsApp Linux",
+
+  "directories": {
+    "output": "release"
+  },
+
+  "linux": {
+    "target": [
+      "AppImage"
+    ],
+    "category": "Network",
+    "icon": "resources/icon.png"
   }
 }
+
+}
+

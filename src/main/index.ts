@@ -1,56 +1,44 @@
-console.log('MAIN FILE STARTED')
-
 import { app } from 'electron'
 import { createWindow } from './window'
 
-// DEBUG
-process.on('uncaughtException', (err) => {
-  console.error('uncaughtException:', err)
-})
+import path from 'path'
+import os from 'os'
 
-process.on('unhandledRejection', (err) => {
-  console.error('unhandledRejection:', err)
-})
+// 👇 AQUÍ
+app.disableHardwareAcceleration()
 
-// ELECTRON READY
+app.commandLine.appendSwitch(
+  'disable-features',
+  'WaylandFractionalScaleV1'
+)
+
+app.commandLine.appendSwitch(
+  'enable-features',
+  'WebRTCPipeWireCapturer'
+)
+
+app.commandLine.appendSwitch(
+  'ozone-platform-hint',
+  'auto'
+)
+
+app.commandLine.appendSwitch(
+  'disable-gpu-sandbox'
+)
+
+app.setName('whatsapp-linux')
+
+app.setPath(
+  'userData',
+  path.join(
+    os.homedir(),
+    '.config',
+    'whatsapp-linux'
+  )
+)
+
+// 👇 DESPUÉS YA
 app.whenReady().then(async () => {
 
-  console.log('Electron READY')
-
-  try {
-
-    await createWindow()
-
-    console.log('Window created')
-
-  } catch (err) {
-
-    console.error('createWindow FAILED:', err)
-  }
-})
-
-// MACOS
-app.on('activate', async () => {
-
-  console.log('activate')
-
-  try {
-
-    await createWindow()
-
-  } catch (err) {
-
-    console.error(err)
-  }
-})
-
-// QUIT
-app.on('window-all-closed', () => {
-
-  console.log('window-all-closed')
-
-  if (process.platform !== 'darwin') {
-
-    app.quit()
-  }
+  await createWindow()
 })

@@ -100,26 +100,31 @@ export async function createWindow(): Promise<BrowserWindow> {
       ? { icon: iconPath }
       : {}),
 
-    webPreferences: {
+  webPreferences: {
 
-      partition: 'persist:whatsapp',
+  partition: 'persist:whatsapp',
 
-      nodeIntegration: false,
+  nodeIntegration: false,
 
-      contextIsolation: true,
+  contextIsolation: true,
 
-      sandbox: false,
+  sandbox: false,
 
-      webSecurity: true,
+  webSecurity: true,
 
-      allowRunningInsecureContent: false,
+  allowRunningInsecureContent: false,
 
-      devTools: false,
+  devTools: false,
 
-      spellcheck: false,
+  spellcheck: false,
 
-      backgroundThrottling: false
-    }
+  backgroundThrottling: false,
+
+  webgl: true,
+
+  acceleratedCanvas: true
+
+  }
   })
 
   //console.log('[Window] BrowserWindow created')

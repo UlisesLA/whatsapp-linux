@@ -2,6 +2,7 @@
 const electron = require("electron");
 const path = require("path");
 const fs = require("fs");
+const os = require("os");
 const WINDOW_DEFAULTS = {
   width: 1280,
   height: 800,
@@ -72,7 +73,9 @@ async function createWindow() {
       allowRunningInsecureContent: false,
       devTools: false,
       spellcheck: false,
-      backgroundThrottling: false
+      backgroundThrottling: false,
+      webgl: true,
+      acceleratedCanvas: true
     }
   });
   mainWindow.webContents.setUserAgent(
@@ -153,33 +156,31 @@ async function createWindow() {
   }
   return mainWindow;
 }
-console.log("MAIN FILE STARTED");
-process.on("uncaughtException", (err) => {
-  console.error("uncaughtException:", err);
-});
-process.on("unhandledRejection", (err) => {
-  console.error("unhandledRejection:", err);
-});
+electron.app.disableHardwareAcceleration();
+electron.app.commandLine.appendSwitch(
+  "disable-features",
+  "WaylandFractionalScaleV1"
+);
+electron.app.commandLine.appendSwitch(
+  "enable-features",
+  "WebRTCPipeWireCapturer"
+);
+electron.app.commandLine.appendSwitch(
+  "ozone-platform-hint",
+  "auto"
+);
+electron.app.commandLine.appendSwitch(
+  "disable-gpu-sandbox"
+);
+electron.app.setName("whatsapp-linux");
+electron.app.setPath(
+  "userData",
+  path.join(
+    os.homedir(),
+    ".config",
+    "whatsapp-linux"
+  )
+);
 electron.app.whenReady().then(async () => {
-  console.log("Electron READY");
-  try {
-    await createWindow();
-    console.log("Window created");
-  } catch (err) {
-    console.error("createWindow FAILED:", err);
-  }
-});
-electron.app.on("activate", async () => {
-  console.log("activate");
-  try {
-    await createWindow();
-  } catch (err) {
-    console.error(err);
-  }
-});
-electron.app.on("window-all-closed", () => {
-  console.log("window-all-closed");
-  if (process.platform !== "darwin") {
-    electron.app.quit();
-  }
+  await createWindow();
 });
