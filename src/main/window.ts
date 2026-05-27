@@ -3,8 +3,10 @@ import { join } from 'path'
 import { readFileSync, writeFileSync, existsSync } from 'fs'
 import { WINDOW_DEFAULTS } from '../shared/constants'
 import type { WindowBounds } from '../shared/types'
+import path from 'path'
 
 let mainWindow: BrowserWindow | null = null
+let isQuitting = false
 
 const settingsPath = join(app.getPath('userData'), 'window-state.json')
 
@@ -122,6 +124,8 @@ export async function createWindow(): Promise<BrowserWindow> {
 
   webgl: true,
 
+  icon: path.join(__dirname, '../../resources/icon.png'),
+
   acceleratedCanvas: true
 
   }
@@ -208,21 +212,25 @@ export async function createWindow(): Promise<BrowserWindow> {
   mainWindow.on('move', persistWindow)
 
   // MINIMIZE TO TRAY
-  mainWindow.on('close', (event) => {
+ mainWindow.on('close', async (event) => {
 
-    persistWindow()
+  if (isQuitting) {
 
-    const appObject = app as unknown as {
-      isQuitting?: boolean
-    }
+    return
+  }
 
-    if (!appObject.isQuitting) {
+  event.preventDefault()
 
-      event.preventDefault()
+  isQuitting = true
 
-      mainWindow?.hide()
-    }
-  })
+  console.log('Closing app gracefully...')
+
+  setTimeout(() => {
+
+    mainWindow?.destroy()
+
+  }, 1500)
+})
 
   // MAXIMIZED
   if (saved.maximized) {

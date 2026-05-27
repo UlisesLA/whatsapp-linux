@@ -10,6 +10,7 @@ const WINDOW_DEFAULTS = {
   minHeight: 600
 };
 let mainWindow = null;
+let isQuitting = false;
 const settingsPath = path.join(electron.app.getPath("userData"), "window-state.json");
 function loadWindowBounds() {
   try {
@@ -75,6 +76,7 @@ async function createWindow() {
       spellcheck: false,
       backgroundThrottling: false,
       webgl: true,
+      icon: path.join(__dirname, "../../resources/icon.png"),
       acceleratedCanvas: true
     }
   });
@@ -132,13 +134,16 @@ async function createWindow() {
   };
   mainWindow.on("resize", persistWindow);
   mainWindow.on("move", persistWindow);
-  mainWindow.on("close", (event) => {
-    persistWindow();
-    const appObject = electron.app;
-    if (!appObject.isQuitting) {
-      event.preventDefault();
-      mainWindow?.hide();
+  mainWindow.on("close", async (event) => {
+    if (isQuitting) {
+      return;
     }
+    event.preventDefault();
+    isQuitting = true;
+    console.log("Closing app gracefully...");
+    setTimeout(() => {
+      mainWindow?.destroy();
+    }, 1500);
   });
   if (saved.maximized) {
     mainWindow.maximize();
