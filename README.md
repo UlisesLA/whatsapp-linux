@@ -1,17 +1,29 @@
-````md
+<div align="center">
+
 # WhatsApp Linux
 
 A secure, native-feeling WhatsApp Web desktop client for Linux built with Electron.
 
-![Linux](https://img.shields.io/badge/Linux-supported-brightgreen)
-![Electron](https://img.shields.io/badge/Electron-29-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
+<img src="assets/logo.png" width="128" />
+
+<br>
+
+![Linux](https://img.shields.io/badge/Linux-supported-brightgreen?style=for-the-badge&logo=linux)
+![Electron](https://img.shields.io/badge/Electron-29-blue?style=for-the-badge&logo=electron)
+![License](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)
+![Wayland](https://img.shields.io/badge/Wayland-supported-purple?style=for-the-badge)
+
+<br>
+
+Supports:
+
+KDE Plasma • GNOME • Hyprland • X11 • Wayland
+
+</div>
 
 ---
 
-# English
-
-## Features
+# Features
 
 - Persistent login/session
 - Native KDE / GNOME notifications
@@ -22,7 +34,6 @@ A secure, native-feeling WhatsApp Web desktop client for Linux built with Electr
 - Global command (`whatsapp-linux`)
 - Secure Electron configuration
 - Downloads and uploads supported
-- Works with Arch Linux, KDE Plasma, GNOME, Hyprland and more
 - Minimal and lightweight
 - No telemetry
 - No analytics
@@ -30,9 +41,10 @@ A secure, native-feeling WhatsApp Web desktop client for Linux built with Electr
 
 ---
 
-## Privacy
+# Privacy
 
 This application does NOT:
+
 - read your messages
 - inject ads
 - use bots
@@ -46,8 +58,9 @@ https://web.whatsapp.com
 
 All communication happens directly between your device and WhatsApp servers.
 
-
 ---
+
+# English
 
 ## Installation
 
@@ -77,7 +90,7 @@ npm run dist
 
 ---
 
-## 🖥 Install System-Wide
+## System-Wide Installation
 
 After building:
 
@@ -137,20 +150,20 @@ between restarts.
 
 | Feature          | Supported |
 | ---------------- | --------- |
-| Persistent login | ✅         |
-| Notifications    | ✅         |
-| Video calls      | ✅         |
-| Voice calls      | ✅         |
-| Downloads        | ✅         |
-| Uploads          | ✅         |
-| Wayland          | ✅         |
-| KDE Plasma       | ✅         |
-| GNOME            | ✅         |
-| Hyprland         | ✅         |
+| Persistent login | Yes       |
+| Notifications    | Yes       |
+| Video calls      | Yes       |
+| Voice calls      | Yes       |
+| Downloads        | Yes       |
+| Uploads          | Yes       |
+| Wayland          | Yes       |
+| KDE Plasma       | Yes       |
+| GNOME            | Yes       |
+| Hyprland         | Yes       |
 
 ---
 
-## ⚠ Known Issues
+## Known Issues
 
 ### AppImage on Arch Linux
 
@@ -164,13 +177,13 @@ sudo pacman -S fuse2
 
 ## Roadmap
 
-* [ ] AUR package
-* [ ] Flatpak package
-* [ ] Snap package
-* [ ] Auto updater
-* [ ] ARM64 support
-* [ ] Tray unread badge
-* [ ] Launch on startup
+* AUR package
+* Flatpak package
+* Snap package
+* Auto updater
+* ARM64 support
+* Tray unread badge
+* Launch on startup
 
 ---
 
@@ -185,44 +198,6 @@ WhatsApp is a registered trademark of WhatsApp Inc.
 ---
 
 # Español
-
-## Características
-
-* Sesión persistente
-* Notificaciones nativas KDE / GNOME
-* Compatibilidad Wayland + X11
-* Soporte para cámara y micrófono PipeWire
-* Videollamadas y llamadas de voz
-* Integración nativa con Linux
-* Comando global (`whatsapp-linux`)
-* Configuración segura de Electron
-* Soporte para subir y descargar archivos
-* Compatible con Arch Linux, KDE Plasma, GNOME, Hyprland y más
-* Minimalista y ligero
-* Sin telemetría
-* Sin analíticas
-* Sin servidores de terceros
-
----
-
-## Privacidad
-
-Esta aplicación NO:
-
-* lee tus mensajes
-* inyecta publicidad
-* usa bots
-* automatiza WhatsApp
-* utiliza APIs no oficiales
-* envía datos a servidores externos
-
-Simplemente es un contenedor Electron para:
-
-https://web.whatsapp.com
-
-Toda la comunicación ocurre directamente entre tu equipo y los servidores oficiales de WhatsApp.
-
----
 
 ## Instalación
 
@@ -278,7 +253,7 @@ desde cualquier terminal.
 
 ---
 
-##  Datos de sesión
+## Datos de sesión
 
 Las sesiones se almacenan en:
 
@@ -308,6 +283,23 @@ entre reinicios.
 
 ---
 
+## Funciones soportadas
+
+| Función             | Soportado |
+| ------------------- | --------- |
+| Sesión persistente  | Sí        |
+| Notificaciones      | Sí        |
+| Videollamadas       | Sí        |
+| Llamadas de voz     | Sí        |
+| Descargas           | Sí        |
+| Subidas de archivos | Sí        |
+| Wayland             | Sí        |
+| KDE Plasma          | Sí        |
+| GNOME               | Sí        |
+| Hyprland            | Sí        |
+
+---
+
 ## Problemas conocidos
 
 ### AppImage en Arch Linux
@@ -320,6 +312,18 @@ sudo pacman -S fuse2
 
 ---
 
+## Roadmap
+
+* Paquete AUR
+* Paquete Flatpak
+* Paquete Snap
+* Actualizador automático
+* Soporte ARM64
+* Badge de mensajes no leídos
+* Inicio automático con el sistema
+
+---
+
 ## Licencia
 
 Licencia MIT.
@@ -328,5 +332,4 @@ Este proyecto NO está afiliado con WhatsApp Inc. o Meta.
 
 WhatsApp es una marca registrada de WhatsApp Inc.
 
-```
-```
+
