@@ -1,359 +1,332 @@
-# WhatsApp Linux Desktop
+````md
+# WhatsApp Linux
 
-A **secure, minimal, native-feeling** WhatsApp Web desktop client for Linux.  
-Built with Electron 29 + React 18 + TypeScript + Vite.
+A secure, native-feeling WhatsApp Web desktop client for Linux built with Electron.
 
-> **This is NOT a WhatsApp client.** It is a hardened container that loads
-> `https://web.whatsapp.com` and nothing else. No APIs, no bots, no scraping,
-> no message automation. Just a clean native wrapper.
+![Linux](https://img.shields.io/badge/Linux-supported-brightgreen)
+![Electron](https://img.shields.io/badge/Electron-29-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
 
 ---
+
+# English
 
 ## Features
 
-| Feature | Details |
-|---------|---------|
-| 🔒 Security | contextIsolation, sandbox, no nodeIntegration, URL allowlist, CSP |
-| 💾 Persistent session | Stays logged in after restart (cookies + IndexedDB + localStorage) |
-| 🔔 Native notifications | Linux desktop notifications via D-Bus (GNOME, KDE, Hyprland, XFCE…) |
-| 🎵 Notification sounds | Web Audio API – no external audio files required |
-| 📥 Downloads | Auto-saves to configured folder; path persists between sessions |
-| 📷 Camera / mic / video | Full WebRTC support (PipeWire + PulseAudio, Wayland + X11) |
-| 🖥 HiDPI / Wayland / X11 | Ozone platform auto-detection |
-| 🗂 System tray | Minimise to tray, badge count, mute toggle, quick-quit |
-| 📦 Distribution | AppImage · .deb · .rpm |
+- Persistent login/session
+- Native KDE / GNOME notifications
+- Wayland + X11 support
+- PipeWire camera and microphone support
+- Video calls and voice calls
+- Native Linux launcher integration
+- Global command (`whatsapp-linux`)
+- Secure Electron configuration
+- Downloads and uploads supported
+- Works with Arch Linux, KDE Plasma, GNOME, Hyprland and more
+- Minimal and lightweight
+- No telemetry
+- No analytics
+- No third-party servers
 
 ---
 
-## Requirements
+## Privacy
 
-### Runtime dependencies
+This application does NOT:
+- read your messages
+- inject ads
+- use bots
+- automate WhatsApp
+- use unofficial APIs
+- send data to external servers
 
-```bash
-# Arch Linux / EndeavourOS / Manjaro
-sudo pacman -S libnotify nss xdg-utils at-spi2-core
+It is simply a native Electron wrapper around:
 
-# Ubuntu / Debian (for running the .deb)
-# (dependencies declared in electron-builder.yml)
+https://web.whatsapp.com
 
-# Fedora (for running the .rpm)
-# (dependencies declared in electron-builder.yml)
-```
+All communication happens directly between your device and WhatsApp servers.
 
-### Build dependencies
-
-- **Node.js ≥ 20** (LTS recommended)
-- **npm ≥ 10**
-- **git**
-
-```bash
-# Arch
-sudo pacman -S nodejs npm git
-
-# Ubuntu
-sudo apt install nodejs npm git
-
-# Fedora
-sudo dnf install nodejs npm git
-```
 
 ---
 
-## Quick Start (Development)
+## Installation
+
+### Arch Linux / EndeavourOS / Manjaro
+
+Install dependencies:
 
 ```bash
-# 1. Clone and install
-git clone https://github.com/yourname/whatsapp-linux.git
+sudo pacman -S nodejs npm git fuse2
+````
+
+---
+
+## Quick Start
+
+```bash
+git clone https://github.com/YOUR_USERNAME/whatsapp-linux.git
+
 cd whatsapp-linux
+
 npm install
 
-# 2. Start in dev mode (hot reload for React renderer)
-npm run dev
+npm run build
+
+npm run dist
 ```
 
 ---
 
-## Building for Production
+## 🖥 Install System-Wide
+
+After building:
 
 ```bash
-# Build all targets (AppImage + .deb + .rpm)
-npm run dist:linux
+sudo mkdir -p /opt/whatsapp-linux
 
-# Build only AppImage (fastest, most portable)
-npm run dist:appimage
-
-# Build only .deb (for Ubuntu/Debian-based)
-npm run dist:deb
-
-# Build only .rpm (for Fedora/RHEL-based)
-npm run dist:rpm
+sudo cp -r release/linux-unpacked/* /opt/whatsapp-linux/
 ```
 
-Output lands in the `dist/` directory.
-
-### Install AppImage
+Create global launcher:
 
 ```bash
-chmod +x "dist/WhatsApp Linux-1.0.0-x64.AppImage"
-./dist/"WhatsApp Linux-1.0.0-x64.AppImage"
+sudo ln -s /opt/whatsapp-linux/whatsapp-linux /usr/local/bin/whatsapp-linux
+```
 
-# Optional: integrate with the system launcher
-# Install appimagelauncher from AUR:
-yay -S appimagelauncher
+Now you can run:
+
+```bash
+whatsapp-linux
+```
+
+from any terminal.
+
+---
+
+## Session Data
+
+Sessions are stored in:
+
+```bash
+~/.config/whatsapp-linux
+```
+
+This keeps:
+
+* cookies
+* IndexedDB
+* localStorage
+* WhatsApp login session
+
+between restarts.
+
+---
+
+## Technologies
+
+* Electron 29
+* TypeScript
+* Vite
+* Chromium
+* PipeWire
+* Wayland/X11
+
+---
+
+## Supported Features
+
+| Feature          | Supported |
+| ---------------- | --------- |
+| Persistent login | ✅         |
+| Notifications    | ✅         |
+| Video calls      | ✅         |
+| Voice calls      | ✅         |
+| Downloads        | ✅         |
+| Uploads          | ✅         |
+| Wayland          | ✅         |
+| KDE Plasma       | ✅         |
+| GNOME            | ✅         |
+| Hyprland         | ✅         |
+
+---
+
+## ⚠ Known Issues
+
+### AppImage on Arch Linux
+
+You may need:
+
+```bash
+sudo pacman -S fuse2
 ```
 
 ---
 
-## App Icon (required before building)
+## Roadmap
 
-electron-builder expects icon files in `resources/`:
-
-```
-resources/
-├── icon.png      # 512×512 – used for AppImage, .deb, .rpm and tray
-└── tray.png      # 22×22 – tray icon (white/transparent for dark panels)
-```
-
-Generate them from any 512×512 source:
-
-```bash
-# Resize with ImageMagick
-convert source.png -resize 512x512 resources/icon.png
-convert source.png -resize 22x22 resources/tray.png
-
-# Or use Inkscape for SVG sources:
-inkscape --export-png=resources/icon.png --export-width=512 source.svg
-```
-
-A simple green WhatsApp-style icon works well. The tray icon should be
-monochrome white so it's visible on both dark and light panels.
-
----
-
-## Wayland Configuration
-
-The app auto-detects Wayland when `$WAYLAND_DISPLAY` is set.  
-If you need to force Wayland mode:
-
-```bash
-# Run with explicit Ozone platform
-WAYLAND_DISPLAY=wayland-0 ./WhatsApp-Linux.AppImage --ozone-platform=wayland
-```
-
-For Hyprland, add to your config:
-
-```ini
-# ~/.config/hypr/hyprland.conf
-windowrulev2 = float, class:whatsapp-linux
-windowrulev2 = size 1280 800, class:whatsapp-linux
-```
-
----
-
-## PipeWire / PulseAudio (Camera & Microphone)
-
-The app uses Chromium's WebRTC implementation which supports both PipeWire
-and PulseAudio automatically on modern Linux.
-
-If camera/microphone doesn't work:
-
-```bash
-# Ensure PipeWire is running
-systemctl --user status pipewire pipewire-pulse
-
-# Arch: install WebRTC PipeWire integration
-sudo pacman -S pipewire-pulse wireplumber
-
-# Check permissions
-pactl info | grep "Server Name"
-```
-
----
-
-## Project Structure
-
-```
-whatsapp-linux/
-├── electron.vite.config.ts   # Build config (main + preload + renderer)
-├── electron-builder.yml      # Packaging for AppImage / deb / rpm
-├── package.json
-├── tsconfig*.json
-│
-├── resources/                # App icons (you supply these)
-│   ├── icon.png              # 512×512 app icon
-│   └── tray.png              # 22×22 tray icon
-│
-└── src/
-    ├── shared/               # Code shared by all three processes
-    │   ├── constants.ts      # ← single source of truth (URLs, IPC channels…)
-    │   └── types.ts          # ← shared TypeScript interfaces
-    │
-    ├── main/                 # Electron main process (Node.js)
-    │   ├── index.ts          # Entry: app lifecycle, single-instance, flags
-    │   ├── window.ts         # BrowserWindow creation + bounds persistence
-    │   ├── security.ts       # URL allowlist, webview hardening, CSP
-    │   ├── session.ts        # Persistent partition, user-agent, cert verification
-    │   ├── permissions.ts    # Camera / mic / notification permissions
-    │   ├── downloads.ts      # File download handler + path settings
-    │   ├── tray.ts           # System tray icon + context menu
-    │   ├── notifications.ts  # Native Linux notifications + deduplication
-    │   └── ipc.ts            # All IPC handler registrations
-    │
-    ├── preload/              # Runs in renderer context but with Node access
-    │   ├── index.ts          # Main-window preload: exposes electronAPI
-    │   └── webview.ts        # WebView preload: intercepts Notification + badge
-    │
-    └── renderer/             # React app (pure browser environment)
-        ├── index.html        # Entry HTML with strict CSP
-        └── src/
-            ├── main.tsx      # React root
-            ├── App.tsx       # Main component: webview + loading + IPC
-            ├── components/
-            │   ├── LoadingScreen.tsx      # Animated splash
-            │   └── ConnectionIndicator.tsx # Offline banner
-            ├── styles/
-            │   └── global.css
-            └── types/
-                └── electron.d.ts   # window.electronAPI + JSX <webview>
-```
-
----
-
-## Security Architecture
-
-### Threat model
-
-| Threat | Mitigation |
-|--------|-----------|
-| WhatsApp injects malicious script | contextIsolation prevents our preload from being accessed |
-| Renderer navigates to phishing site | `will-navigate` + URL allowlist blocks it; opens system browser |
-| Compromised renderer requests arbitrary preload | `will-attach-webview` rejects and replaces with our trusted preload |
-| Malicious download executes automatically | Downloads land in a user folder; never auto-executed |
-| Popup/new-window attack | `setWindowOpenHandler` denies all; allowed links open in system browser |
-| Certificate spoofing | `setCertificateVerifyProc` rejects non-zero error codes |
-| Node.js APIs in renderer | `nodeIntegration: false`, `sandbox: true` |
-
-### What IS exposed to the renderer
-
-Only the `window.electronAPI` object (declared in `src/shared/types.ts`),
-which provides:
-- Window controls (minimize, maximize, close)
-- Badge count updates
-- Native notification requests (validated before use)
-- Download path management
-- Mute toggle
-
-No filesystem access, no shell, no raw IPC channel names.
-
----
-
-## Allowed Domains
-
-Defined in `src/shared/constants.ts`:
-
-```typescript
-export const ALLOWED_DOMAINS = [
-  'web.whatsapp.com',
-  'whatsapp.com',
-  'whatsapp.net',     // media CDN (mmg, static, media…)
-  'fbcdn.net',        // Facebook CDN (avatars, stickers)
-  'facebook.com',     // login/account flow
-  'wa.me'             // short links
-]
-```
-
-Any navigation attempt to a URL outside these domains is blocked.
-Intentional user clicks on external links open in the system browser.
-
----
-
-## Known Issues & Limitations
-
-### WhatsApp may stop working after updates
-
-WhatsApp occasionally checks the user-agent string or blocks older Chrome
-versions. If the app stops loading:
-
-1. Open `src/shared/constants.ts`
-2. Update `USER_AGENT` to the latest Chrome version string
-3. Rebuild: `npm run dist:appimage`
-
-### Screen sharing on Wayland
-
-Chromium's screen-capture under Wayland requires a portal implementation
-(xdg-desktop-portal). On KDE/GNOME this works out of the box. On bare
-Wayland compositors (Hyprland, Sway) you may need:
-
-```bash
-sudo pacman -S xdg-desktop-portal xdg-desktop-portal-wlr
-```
-
-### Virtual keyboard (touch screens)
-
-Not supported. This is a desktop app.
-
----
-
-## Maintenance
-
-### Updating Electron
-
-```bash
-npm install electron@latest --save-dev
-```
-
-Then test thoroughly – Electron major versions sometimes change security
-defaults. Check the [Electron breaking changes](https://www.electronjs.org/docs/latest/breaking-changes)
-document for each major release.
-
-### Updating WhatsApp compatibility
-
-- Check [WhatsApp Web changelog](https://web.whatsapp.com/check-update) (undocumented, open devtools)
-- If WhatsApp blocks the UA, update `USER_AGENT` in `constants.ts`
-- If new permissions are required, add them to `ALLOWED_PERMISSIONS` in `permissions.ts`
-
-### Session data location
-
-```bash
-~/.config/WhatsApp Linux/   # userData (settings, download path)
-~/.config/WhatsApp Linux/whatsapp-session/  # cookies, cache, IndexedDB
-```
-
-To reset / log out:
-```bash
-rm -rf ~/.config/WhatsApp\ Linux/whatsapp-session/
-```
-
----
-
-## PKGBUILD (Arch User Repository)
-
-A minimal PKGBUILD for installing the AppImage system-wide:
-
-```bash
-# pkgbuild/PKGBUILD
-pkgname=whatsapp-linux
-pkgver=1.0.0
-pkgrel=1
-pkgdesc="WhatsApp Web desktop client for Linux"
-arch=('x86_64')
-url="https://github.com/yourname/whatsapp-linux"
-license=('MIT')
-depends=('libnotify' 'nss' 'xdg-utils' 'at-spi2-core')
-source=("${pkgname}-${pkgver}.AppImage")
-sha256sums=('SKIP')
-
-package() {
-    install -Dm755 "${srcdir}/${pkgname}-${pkgver}.AppImage" \
-        "${pkgdir}/usr/bin/whatsapp-linux"
-}
-```
+* [ ] AUR package
+* [ ] Flatpak package
+* [ ] Snap package
+* [ ] Auto updater
+* [ ] ARM64 support
+* [ ] Tray unread badge
+* [ ] Launch on startup
 
 ---
 
 ## License
 
-MIT — see LICENSE for details.
+MIT License.
 
-This project is not affiliated with or endorsed by WhatsApp Inc. or Meta.
-WhatsApp is a trademark of WhatsApp Inc.
+This project is NOT affiliated with WhatsApp Inc. or Meta.
+
+WhatsApp is a registered trademark of WhatsApp Inc.
+
+---
+
+# Español
+
+## Características
+
+* Sesión persistente
+* Notificaciones nativas KDE / GNOME
+* Compatibilidad Wayland + X11
+* Soporte para cámara y micrófono PipeWire
+* Videollamadas y llamadas de voz
+* Integración nativa con Linux
+* Comando global (`whatsapp-linux`)
+* Configuración segura de Electron
+* Soporte para subir y descargar archivos
+* Compatible con Arch Linux, KDE Plasma, GNOME, Hyprland y más
+* Minimalista y ligero
+* Sin telemetría
+* Sin analíticas
+* Sin servidores de terceros
+
+---
+
+## Privacidad
+
+Esta aplicación NO:
+
+* lee tus mensajes
+* inyecta publicidad
+* usa bots
+* automatiza WhatsApp
+* utiliza APIs no oficiales
+* envía datos a servidores externos
+
+Simplemente es un contenedor Electron para:
+
+https://web.whatsapp.com
+
+Toda la comunicación ocurre directamente entre tu equipo y los servidores oficiales de WhatsApp.
+
+---
+
+## Instalación
+
+### Arch Linux / EndeavourOS / Manjaro
+
+Instalar dependencias:
+
+```bash
+sudo pacman -S nodejs npm git fuse2
+```
+
+---
+
+## Inicio rápido
+
+```bash
+git clone https://github.com/TU_USUARIO/whatsapp-linux.git
+
+cd whatsapp-linux
+
+npm install
+
+npm run build
+
+npm run dist
+```
+
+---
+
+## Instalación global
+
+Después de compilar:
+
+```bash
+sudo mkdir -p /opt/whatsapp-linux
+
+sudo cp -r release/linux-unpacked/* /opt/whatsapp-linux/
+```
+
+Crear comando global:
+
+```bash
+sudo ln -s /opt/whatsapp-linux/whatsapp-linux /usr/local/bin/whatsapp-linux
+```
+
+Ahora puedes ejecutar:
+
+```bash
+whatsapp-linux
+```
+
+desde cualquier terminal.
+
+---
+
+##  Datos de sesión
+
+Las sesiones se almacenan en:
+
+```bash
+~/.config/whatsapp-linux
+```
+
+Esto conserva:
+
+* cookies
+* IndexedDB
+* localStorage
+* sesión de WhatsApp
+
+entre reinicios.
+
+---
+
+## Tecnologías
+
+* Electron 29
+* TypeScript
+* Vite
+* Chromium
+* PipeWire
+* Wayland/X11
+
+---
+
+## Problemas conocidos
+
+### AppImage en Arch Linux
+
+Puede requerir:
+
+```bash
+sudo pacman -S fuse2
+```
+
+---
+
+## Licencia
+
+Licencia MIT.
+
+Este proyecto NO está afiliado con WhatsApp Inc. o Meta.
+
+WhatsApp es una marca registrada de WhatsApp Inc.
+
+```
+```
